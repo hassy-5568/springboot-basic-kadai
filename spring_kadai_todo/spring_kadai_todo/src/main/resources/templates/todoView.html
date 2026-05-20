@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDoリスト</title>
+    <style>
+        /* 見やすくなるように簡単なテーブルの枠線を設定しています */
+        table { border-collapse: collapse; width: 60%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f5f5f5; }
+    </style>
+</head>
+<body>
+
+    <h1>ToDoリスト</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>タイトル</th>
+                <th>優先度</th>
+                <th>ステータス</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- th:each がJavaの拡張for文のように、データの数（5回）だけループしてくれます -->
+            <tr th:each="todo : ${todoList}">
+                <td th:text="${todo.id}">1</td>
+                <td th:text="${todo.title}">ダミータイトル</td>
+                <td th:text="${todo.priority}">中</td>
+                <td th:text="${todo.status}">未着手</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
