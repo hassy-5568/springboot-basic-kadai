@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>確認画面</title>
+</head>
+<body>
+    <h2>確認画面</h2>
+    
+    <p>以下の内容でよろしければ、送信してください。</p>
+    
+    <div>
+        <strong>お名前：</strong>
+        <span th:text="${contactForm.getName()}"></span>
+    </div>
+    <br>
+    <div>
+        <strong>メールアドレス：</strong>
+        <span th:text="${contactForm.getEmail()}"></span>
+    </div>
+    <br>
+    <div>
+        <strong>お問い合わせ内容：</strong>
+        <span th:text="${contactForm.getMessage()}"></span>
+    </div>
+    <br>
+    <button type="button" onclick="history.back()">戻る</button>
+</body>
+</html>
